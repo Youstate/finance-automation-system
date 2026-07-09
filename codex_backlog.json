@@ -1,0 +1,50 @@
+{
+  "project": "Automated Finance & Accounting Python System",
+  "priority": "productionize_accounting_engine",
+  "commands_must_pass": [
+    "python -m compileall src",
+    "python -m pytest tests -q",
+    "python -m finance_automation.cli demo",
+    "python -m finance_automation.cli allocate",
+    "python -m finance_automation.cli statements --month 2026-07",
+    "python -m finance_automation.cli dashboard-export --month 2026-07",
+    "python -m finance_automation.cli invoice-html INV-0001"
+  ],
+  "tasks": [
+    {
+      "id": "GL-001",
+      "title": "Add GL balance validation",
+      "status": "todo"
+    },
+    {
+      "id": "GL-002",
+      "title": "Post invoices to GL",
+      "status": "todo"
+    },
+    {
+      "id": "GL-003",
+      "title": "Post bills to GL",
+      "status": "todo"
+    },
+    {
+      "id": "CTRL-001",
+      "title": "Add validation.py",
+      "status": "todo"
+    },
+    {
+      "id": "EXPORT-001",
+      "title": "Format management pack",
+      "status": "todo"
+    },
+    {
+      "id": "API-001",
+      "title": "Add FastAPI app",
+      "status": "todo"
+    },
+    {
+      "id": "TEST-001",
+      "title": "Add accounting tests",
+      "status": "todo"
+    }
+  ]
+}

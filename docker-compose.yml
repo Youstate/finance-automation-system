@@ -1,0 +1,20 @@
+services:
+  finance-app:
+    build: .
+    environment:
+      DATABASE_URL: sqlite:///finance_automation.db
+      EXPORT_DIR: exports
+    volumes:
+      - .:/app
+    command: bash -lc "python -m finance_automation.cli demo && python -m finance_automation.cli allocate && python -m finance_automation.cli statements --month 2026-07"
+
+  streamlit:
+    build: .
+    environment:
+      DATABASE_URL: sqlite:///finance_automation.db
+      EXPORT_DIR: exports
+    volumes:
+      - .:/app
+    ports:
+      - "8501:8501"
+    command: streamlit run src/finance_automation/dashboard_app.py --server.address=0.0.0.0
